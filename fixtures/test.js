@@ -1,25 +1,37 @@
-const { test: base } = require('@playwright/test');
-const { LoginPage } = require('../pages/Login/login.page');
-const { HeaderComponent } = require('../components/Header/header.component');
-const { RegistrationPage } = require('../pages/Registration/registration.page');
+const { test: base } = require("@playwright/test");
+const { LoginPage } = require("../pages/Login/login.page");
+const { RegistrationPage } = require("../pages/Registration/registration.page");
+const { HeaderComponent } = require("../components/Header/header.component");
+
+/**
+ * @typedef {object} PageFixtures
+ * @property {LoginPage} loginPage
+ * @property {RegistrationPage} registrationPage
+ * @property {HeaderComponent} headerComponent
+ */
+
+/**
+ * @type {import('@playwright/test').TestType<
+ *   import('@playwright/test').PlaywrightTestArgs &
+ *   import('@playwright/test').PlaywrightTestOptions &
+ *   PageFixtures,
+ *   import('@playwright/test').PlaywrightWorkerArgs &
+ *   import('@playwright/test').PlaywrightWorkerOptions
+ * >}
+ */
 
 const test = base.extend({
-  
   loginPage: async ({ page }, use) => {
-  const loginPage = new LoginPage(page);
-    await use(loginPage);
-  },
-
-  headerComponent: async ({ page }, use) => {
-    const headerComponent = new HeaderComponent(page);
-    await use(headerComponent);
+    await use(new LoginPage(page));
   },
 
   registrationPage: async ({ page }, use) => {
-    const registrationPage = new RegistrationPage(page);
-    await use(registrationPage);
-  }
+    await use(new RegistrationPage(page));
+  },
 
+  headerComponent: async ({ page }, use) => {
+    await use(new HeaderComponent(page));
+  },
 });
 
 module.exports = { test };

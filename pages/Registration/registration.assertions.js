@@ -20,6 +20,10 @@ class RegistrationAssertions {
     await expect(this.selectors.accountDeletedHeading).toBeVisible();
   }
 
+  async shouldDisplayExistingEmailError() {
+    await expect(this.selectors.existingEmailError).toBeVisible();
+  }
+
 }
 
 module.exports = { RegistrationAssertions };

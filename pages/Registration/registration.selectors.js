@@ -38,6 +38,10 @@ class RegistrationSelectors {
       name: "Account Deleted!",
       exact: true,
     });
+
+    this.existingEmailError = page.getByText("Email Address already exist!", {
+      exact: true,
+    });
   }
 }
 
