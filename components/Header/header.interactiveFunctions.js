@@ -7,6 +7,10 @@ class HeaderInteractiveFunctions {
     await this.selectors.logoutLink.click();
   }
 
+  deleteAccount() {
+    return this.selectors.deleteAccountLink.click();
+  }
+
 }
 
 module.exports = { HeaderInteractiveFunctions };
