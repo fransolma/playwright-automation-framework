@@ -2,12 +2,16 @@ const { test: base } = require("@playwright/test");
 const { LoginPage } = require("../pages/Login/login.page");
 const { RegistrationPage } = require("../pages/Registration/registration.page");
 const { HeaderComponent } = require("../components/Header/header.component");
+const { ProductsPage } = require("../pages/Products/products.page");
+const { ProductDetailsPage } = require("../pages/ProductDetails/productdetails.page");
 
 /**
  * @typedef {object} PageFixtures
  * @property {LoginPage} loginPage
  * @property {RegistrationPage} registrationPage
  * @property {HeaderComponent} headerComponent
+ * @property {ProductsPage} productsPage
+ * @property {ProductDetailsPage} productDetailsPage
  */
 
 /**
@@ -32,6 +36,14 @@ const test = base.extend({
   headerComponent: async ({ page }, use) => {
     await use(new HeaderComponent(page));
   },
+
+  productsPage: async ({ page }, use) => {
+    await use(new ProductsPage(page));
+  },
+
+  productDetailsPage: async ({ page }, use) => {
+    await use(new ProductDetailsPage(page));
+  }
 });
 
 module.exports = { test };

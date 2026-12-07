@@ -17,7 +17,7 @@ module.exports = defineConfig({
     },
     {
       name: "guest",
-      testMatch: ["**/ui/login.spec.js", "**/ui/registration.spec.js"],
+      testMatch: ["**/ui/login.spec.js", "**/ui/registration.spec.js", "**/ui/products.spec.js"],
     },
     {
       name: "authenticated",

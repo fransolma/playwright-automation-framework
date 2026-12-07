@@ -11,6 +11,9 @@ class HeaderInteractiveFunctions {
     return this.selectors.deleteAccountLink.click();
   }
 
+  async openProducts() {
+    await this.selectors.productsLink.click();
+  }
 }
 
 module.exports = { HeaderInteractiveFunctions };
