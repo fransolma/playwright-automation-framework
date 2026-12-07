@@ -4,6 +4,7 @@ class HeaderSelectors {
     this.logoutLink = page.locator('a[href="/logout"]');
 
     this.deleteAccountLink = page.locator('a[href="/delete_account"]');
+    this.productsLink = page.locator('a[href="/products"]');
   }
 }
 
