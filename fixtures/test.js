@@ -4,6 +4,8 @@ const { RegistrationPage } = require("../pages/Registration/registration.page");
 const { HeaderComponent } = require("../components/Header/header.component");
 const { ProductsPage } = require("../pages/Products/products.page");
 const { ProductDetailsPage } = require("../pages/ProductDetails/productdetails.page");
+const { CartPage } = require("../pages/Cart/cart.page");
+const { CheckoutPage } = require("../pages/Checkout/checkout.page");
 
 /**
  * @typedef {object} PageFixtures
@@ -12,6 +14,8 @@ const { ProductDetailsPage } = require("../pages/ProductDetails/productdetails.p
  * @property {HeaderComponent} headerComponent
  * @property {ProductsPage} productsPage
  * @property {ProductDetailsPage} productDetailsPage
+ * @property {CartPage} cartPage
+ * @property {CheckoutPage} checkoutPage
  */
 
 /**
@@ -43,7 +47,15 @@ const test = base.extend({
 
   productDetailsPage: async ({ page }, use) => {
     await use(new ProductDetailsPage(page));
-  }
+  },
+
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
+
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
+  },
 });
 
 module.exports = { test };
