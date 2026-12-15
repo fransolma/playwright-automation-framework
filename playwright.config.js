@@ -12,6 +12,10 @@ module.exports = defineConfig({
   },
   projects: [
     {
+      name: "api",
+      testMatch: "**/api/**/*.spec.js",
+    },
+    {
       name: "setup",
       testMatch: "**/setup/auth.setup.js",
     },
